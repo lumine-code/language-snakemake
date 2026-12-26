@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("Snakemake indentation", () => {
   let editor;
 
@@ -17,8 +19,8 @@ describe("Snakemake indentation", () => {
     editor.setCursorBufferPosition([Infinity, Infinity]);
     editor.insertText("\n", { autoIndent: true, autoIndentNewline: true });
     await editor.whenGrammarSettled();
-    expect(editor.lineTextForBufferRow(editor.getLastBufferRow())).toBe(" ".repeat(indent));
-    expect(editor.getCursorBufferPosition().column).toBe(indent);
+    assert.equal(editor.lineTextForBufferRow(editor.getLastBufferRow()), " ".repeat(indent));
+    assert.equal(editor.getCursorBufferPosition().column, indent);
   }
 
   it("does not indent after format specifiers in complete f-strings", async () => {
